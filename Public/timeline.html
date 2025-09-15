@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Timeline - INDIA AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="timeline-page">
+    <div class="theme-toggle">
+        <button id="theme-toggle-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+    <a href="index.html">
+        <img src="IndiaAi_logo.png" alt="India AI Logo" class="logo-image">
+        <span class="logo-text">INDIA AI</span>
+    </a>
+</div>
+            <nav>
+                <a href="dashboard.html"><i class="fas fa-plus"></i> Add Project</a>
+                <a href="status.html"><i class="fas fa-list"></i> Projects</a>
+                <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="timeline.html" class="active"><i class="fas fa-calendar-alt"></i> Timeline</a>
+                <a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a>
+            </nav>
+        </header>
+
+        <section class="timeline-section">
+            <div class="timeline-header">
+                <h2 class="section-title">
+                    <span><i class="fas fa-calendar-alt"></i> Project Timeline Dashboard</span>
+                </h2>
+                <div class="timeline-controls">
+                    <div class="view-selector">
+                        <button class="timeline-view-btn active" data-view="gantt">
+                            <i class="fas fa-chart-gantt"></i> Gantt View
+                        </button>
+                        <button class="timeline-view-btn" data-view="calendar">
+                            <i class="fas fa-calendar"></i> Calendar View
+                        </button>
+                        <button class="timeline-view-btn" data-view="roadmap">
+                            <i class="fas fa-road"></i> Roadmap
+                        </button>
+                    </div>
+                    <div class="timeline-filters">
+                        <select id="timeline-filter">
+                            <option value="all">All Projects</option>
+                            <option value="active">Active Only</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="overdue">Overdue</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select id="time-range">
+                            <option value="3months">Next 3 Months</option>
+                            <option value="6months">Next 6 Months</option>
+                            <option value="1year">Next Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Statistics -->
+            <div class="timeline-stats">
+                <div class="timeline-stat-card">
+                    <div class="stat-icon overdue">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="overdue-count">0</h3>
+                        <p>Overdue Projects</p>
+                    </div>
+                </div>
+                <div class="timeline-stat-card">
+                    <div class="stat-icon upcoming">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="upcoming-count">0</h3>
+                        <p>Due This Month</p>
+                    </div>
+                </div>
+                <div class="timeline-stat-card">
+                    <div class="stat-icon progress">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="progress-count">0</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+                <div class="timeline-stat-card">
+                    <div class="stat-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completed-count">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gantt View -->
+            <div id="gantt-view" class="timeline-view active">
+                <div class="gantt-container">
+                    <div class="gantt-header">
+                        <h3><i class="fas fa-chart-gantt"></i> Project Gantt Chart</h3>
+                        <div class="gantt-controls">
+                            <button class="gantt-control-btn" id="zoom-in">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="gantt-control-btn" id="zoom-out">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="gantt-control-btn" id="fit-timeline">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gantt-chart">
+                        <div class="gantt-sidebar">
+                            <div class="gantt-sidebar-header">
+                                <span>Project</span>
+                            </div>
+                            <div class="gantt-sidebar-content" id="gantt-projects-list">
+                                <!-- Project list will be populated here -->
+                            </div>
+                        </div>
+                        <div class="gantt-timeline">
+                            <div class="gantt-timeline-header" id="gantt-timeline-header">
+                                <!-- Timeline header will be populated here -->
+                            </div>
+                            <div class="gantt-timeline-content" id="gantt-timeline-content">
+                                <!-- Timeline bars will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar-view" class="timeline-view">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3><i class="fas fa-calendar"></i> Calendar Overview</h3>
+                        <div class="calendar-navigation">
+                            <button class="calendar-nav-btn" id="prev-month">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="calendar-current-month" id="current-month">January 2025</span>
+                            <button class="calendar-nav-btn" id="next-month">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button class="calendar-nav-btn" id="today-btn">Today</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div class="weekday">Sun</div>
+                            <div class="weekday">Mon</div>
+                            <div class="weekday">Tue</div>
+                            <div class="weekday">Wed</div>
+                            <div class="weekday">Thu</div>
+                            <div class="weekday">Fri</div>
+                            <div class="weekday">Sat</div>
+                        </div>
+                        <div class="calendar-days" id="calendar-days">
+                            <!-- Calendar days will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap View -->
+            <div id="roadmap-view" class="timeline-view">
+                <div class="roadmap-container">
+                    <div class="roadmap-header">
+                        <h3><i class="fas fa-road"></i> Project Roadmap</h3>
+                        <div class="roadmap-controls">
+                            <select id="roadmap-grouping">
+                                <option value="category">Group by Category</option>
+                                <option value="quarter">Group by Quarter</option>
+                                <option value="priority">Group by Priority</option>
+                                <option value="status">Group by Status</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="roadmap-content" id="roadmap-content">
+                        <!-- Roadmap will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Legends -->
+            <div class="timeline-legends">
+                <div class="legend-section">
+                    <h4>Status Legend</h4>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-color status-planning"></div>
+                            <span>Planning</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-not-started"></div>
+                            <span>Not Started</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-in-progress"></div>
+                            <span>In Progress</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-completed"></div>
+                            <span>Completed</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color status-overdue"></div>
+                            <span>Overdue</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend-section">
+                    <h4>Priority Legend</h4>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-color priority-critical"></div>
+                            <span>Critical</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color priority-high"></div>
+                            <span>High</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color priority-medium"></div>
+                            <span>Medium</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color priority-low"></div>
+                            <span>Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Critical Dates Section -->
+            <div class="critical-dates">
+                <h3><i class="fas fa-exclamation-circle"></i> Critical Dates & Alerts</h3>
+                <div class="critical-dates-grid" id="critical-dates-grid">
+                    <!-- Critical dates will be populated here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Timeline Details Modal -->
+    <div id="timeline-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="timeline-modal-title">Project Timeline Details</h3>
+                <span class="close-button" id="close-timeline-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="timeline-modal-body">
+                <!-- Timeline details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

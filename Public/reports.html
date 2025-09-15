@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - INDIA AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body class="reports-page">
+    <div class="theme-toggle">
+        <button id="theme-toggle-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+    <a href="index.html">
+        <img src="IndiaAi_logo.png" alt="India AI Logo" class="logo-image">
+        <span class="logo-text">INDIA AI</span>
+    </a>
+</div>
+            <nav>
+                <a href="dashboard.html"><i class="fas fa-plus"></i> Add Project</a>
+                <a href="status.html"><i class="fas fa-list"></i> Projects</a>
+                <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="timeline.html"><i class="fas fa-calendar-alt"></i> Timeline</a>
+                <a href="reports.html" class="active"><i class="fas fa-file-alt"></i> Reports</a>
+            </nav>
+        </header>
+
+        <section class="reports-section">
+            <div class="reports-header">
+                <h2 class="section-title">
+                    <span><i class="fas fa-chart-bar"></i> Project Reports Dashboard</span>
+                </h2>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="charts-grid">
+                    <!-- Timeline vs Projects Graph -->
+                    <div class="chart-container wide">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Project Timeline Overview</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="timelineProjectChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Milestones vs Quarters Graph -->
+                    <div class="chart-container wide">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-flag-checkered"></i> Milestones by Quarter</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="milestonesQuarterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <div class="export-options">
+                    <h3><i class="fas fa-download"></i> Export Reports</h3>
+                    <div class="export-buttons">
+                        <button class="export-btn" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i> PDF Report
+                        </button>
+                        <button class="export-btn" data-format="excel">
+                            <i class="fas fa-file-excel"></i> Excel Data
+                        </button>
+                        <button class="export-btn" data-format="image">
+                            <i class="fas fa-image"></i> Chart Images
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </section>d metrics and filters</p>
+                            <div class="template-features">
+                                <span class="feature">Custom Filters</span>
+                                <span class="feature">Choose Metrics</span>
+                                <span class="feature">Flexible Layout</span>
+                            </div>
+                        </div>
+                        <button class="template-action-btn" data-action="customize">Customize</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Preview Section -->
+            <div class="report-preview" id="report-preview" style="display: none;">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> Report Preview</h3>
+                    <div class="preview-actions">
+                        <button class="preview-action-btn" id="edit-report-btn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="preview-action-btn" id="download-pdf-btn">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </button>
+                        <button class="preview-action-btn" id="download-excel-btn">
+                            <i class="fas fa-file-excel"></i> Download Excel
+                        </button>
+                        <button class="preview-action-btn" id="share-report-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+                <div class="report-content" id="report-content">
+                    <!-- Generated report content will appear here -->
+                </div>
+            </div>
+
+            <!-- Report History
+            <div class="report-history">
+                <h3><i class="fas fa-history"></i> Report History</h3>
+                <div class="history-filters">
+                    <select id="history-filter">
+                        <option value="all">All Reports</option>
+                        <option value="executive">Executive Summary</option>
+                        <option value="detailed">Detailed Reports</option>
+                        <option value="financial">Financial Reports</option>
+                        <option value="performance">Performance Reports</option>
+                        <option value="custom">Custom Reports</option>
+                    </select>
+                    <input type="date" id="history-date-from" placeholder="From Date">
+                    <input type="date" id="history-date-to" placeholder="To Date">
+                    <button class="filter-btn" id="apply-history-filter">
+                        <i class="fas fa-filter"></i> Apply Filter
+                    </button>
+                </div>
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Report Name</th>
+                                <th>Type</th>
+                                <th>Generated Date</th>
+                                <th>Generated By</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Report history will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div> -->
+
+            <!-- Custom Report Builder -->
+            <div class="custom-report-builder" id="custom-report-builder" style="display: none;">
+                <div class="builder-header">
+                    <h3><i class="fas fa-tools"></i> Custom Report Builder</h3>
+                    <button class="close-builder-btn" id="close-builder-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="builder-content">
+                    <div class="builder-section">
+                        <h4>Report Configuration</h4>
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label for="report-title">Report Title</label>
+                                <input type="text" id="report-title" placeholder="Enter report title">
+                            </div>
+                            <div class="config-group">
+                                <label for="report-period">Report Period</label>
+                                <select id="report-period">
+                                    <option value="current-month">Current Month</option>
+                                    <option value="last-month">Last Month</option>
+                                    <option value="current-quarter">Current Quarter</option>
+                                    <option value="last-quarter">Last Quarter</option>
+                                    <option value="current-year">Current Year</option>
+                                    <option value="custom">Custom Period</option>
+                                </select>
+                            </div>
+                            <div class="config-group">
+                                <label for="report-format">Output Format</label>
+                                <select id="report-format">
+                                    <option value="pdf">PDF Document</option>
+                                    <option value="excel">Excel Spreadsheet</option>
+                                    <option value="html">HTML Report</option>
+                                    <option value="csv">CSV Data</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="builder-section">
+                        <h4>Data Filters</h4>
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label>Project Status</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="Planning" checked> Planning</label>
+                                    <label><input type="checkbox" value="Not Started" checked> Not Started</label>
+                                    <label><input type="checkbox" value="In Progress" checked> In Progress</label>
+                                    <label><input type="checkbox" value="Completed" checked> Completed</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <label>Categories</label>
+                                <div class="checkbox-group" id="category-checkboxes">
+                                    <!-- Categories will be populated dynamically -->
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <label>Priority Levels</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="Critical" checked> Critical</label>
+                                    <label><input type="checkbox" value="High" checked> High</label>
+                                    <label><input type="checkbox" value="Medium" checked> Medium</label>
+                                    <label><input type="checkbox" value="Low" checked> Low</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="builder-section">
+                        <h4>Report Sections</h4>
+                        <div class="sections-grid">
+                            <div class="section-group">
+                                <label>Overview Sections</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="executive-summary" checked> Executive Summary</label>
+                                    <label><input type="checkbox" value="key-metrics" checked> Key Metrics</label>
+                                    <label><input type="checkbox" value="project-overview" checked> Project Overview</label>
+                                </div>
+                            </div>
+                            <div class="section-group">
+                                <label>Detail Sections</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="project-details" checked> Project Details</label>
+                                    <label><input type="checkbox" value="timeline-analysis" checked> Timeline Analysis</label>
+                                    <label><input type="checkbox" value="budget-breakdown" checked> Budget Breakdown</label>
+                                    <label><input type="checkbox" value="resource-allocation" checked> Resource Allocation</label>
+                                </div>
+                            </div>
+                            <div class="section-group">
+                                <label>Analysis Sections</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="performance-analysis" checked> Performance Analysis</label>
+                                    <label><input type="checkbox" value="risk-assessment" checked> Risk Assessment</label>
+                                    <label><input type="checkbox" value="recommendations" checked> Recommendations</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="builder-section">
+                        <h4>Charts and Visualizations</h4>
+                        <div class="charts-grid">
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="status-distribution" checked> Status Distribution Chart</label>
+                            </div>
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="budget-analysis" checked> Budget Analysis Chart</label>
+                            </div>
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="timeline-gantt" checked> Timeline Gantt Chart</label>
+                            </div>
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="category-breakdown" checked> Category Breakdown</label>
+                            </div>
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="progress-trends" checked> Progress Trends</label>
+                            </div>
+                            <div class="chart-option">
+                                <label><input type="checkbox" value="resource-utilization" checked> Resource Utilization</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="builder-actions">
+                        <button class="builder-action-btn secondary" id="preview-custom-report">
+                            <i class="fas fa-eye"></i> Preview Report
+                        </button>
+                        <button class="builder-action-btn primary" id="generate-custom-report">
+                            <i class="fas fa-magic"></i> Generate Report
+                        </button>
+                        <button class="builder-action-btn secondary" id="save-template">
+                            <i class="fas fa-save"></i> Save as Template
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scheduled Reports
+            <div class="scheduled-reports">
+                <h3><i class="fas fa-calendar-check"></i> Scheduled Reports</h3>
+                <div class="scheduled-reports-container">
+                    <div class="add-schedule-btn" id="add-schedule-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Schedule New Report</span>
+                    </div>
+                    <div class="scheduled-list" id="scheduled-list">
+                        Scheduled reports will be populated here
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div> -->
+
+    <!-- Schedule Report Modal
+    <div id="schedule-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule Report</h3>
+                <span class="close-button" id="close-schedule-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-form">
+                    <div class="form-group">
+                        <label for="schedule-report-type">Report Type</label>
+                        <select id="schedule-report-type">
+                            <option value="executive">Executive Summary</option>
+                            <option value="detailed">Detailed Project Report</option>
+                            <option value="financial">Financial Analysis</option>
+                            <option value="performance">Performance Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-frequency">Frequency</label>
+                        <select id="schedule-frequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-email">Email Recipients</label>
+                        <input type="email" id="schedule-email" placeholder="Enter email addresses (comma separated)">
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-time">Delivery Time</label>
+                        <input type="time" id="schedule-time" value="09:00">
+                    </div>
+                    <div class="form-actions">
+                        <button class="cancel-button" id="cancel-schedule">Cancel</button>
+                        <button class="submit-button" id="save-schedule">Save Schedule</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const fs = require('fs').promises;
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.static('public')); // Serve static files
+
+// Simple file-based database (JSON file)
+const DB_FILE = 'projects.json';
+
+// Initialize database file if it doesn't exist
+async function initDB() {
+    try {
+        await fs.access(DB_FILE);
+    } catch {
+        await fs.writeFile(DB_FILE, JSON.stringify([]));
+    }
+}
+
+// Helper functions
+async function readProjects() {
+    try {
+        const data = await fs.readFile(DB_FILE, 'utf8');
+        return JSON.parse(data);
+    } catch (error) {
+        return [];
+    }
+}
+
+async function writeProjects(projects) {
+    await fs.writeFile(DB_FILE, JSON.stringify(projects, null, 2));
+}
+
+function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+// Routes
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Get all projects
+app.get('/api/projects', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        res.json(projects);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch projects' });
+    }
+});
+
+// Get single project
+app.get('/api/projects/:id', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        const project = projects.find(p => p.id === req.params.id);
+        if (!project) {
+            return res.status(404).json({ error: 'Project not found' });
+        }
+        res.json(project);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch project' });
+    }
+});
+
+// Create new project
+app.post('/api/projects', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        const newProject = {
+            id: generateId(),
+            ...req.body,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+        
+        projects.push(newProject);
+        await writeProjects(projects);
+        res.status(201).json(newProject);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to create project' });
+    }
+});
+
+// Update project
+app.put('/api/projects/:id', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        const index = projects.findIndex(p => p.id === req.params.id);
+        
+        if (index === -1) {
+            return res.status(404).json({ error: 'Project not found' });
+        }
+        
+        projects[index] = {
+            ...projects[index],
+            ...req.body,
+            updatedAt: new Date().toISOString()
+        };
+        
+        await writeProjects(projects);
+        res.json(projects[index]);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to update project' });
+    }
+});
+
+// Delete project
+app.delete('/api/projects/:id', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        const filteredProjects = projects.filter(p => p.id !== req.params.id);
+        
+        if (filteredProjects.length === projects.length) {
+            return res.status(404).json({ error: 'Project not found' });
+        }
+        
+        await writeProjects(filteredProjects);
+        res.json({ message: 'Project deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to delete project' });
+    }
+});
+
+// Analytics endpoints
+app.get('/api/analytics/summary', async (req, res) => {
+    try {
+        const projects = await readProjects();
+        
+        const summary = {
+            totalProjects: projects.length,
+            activeProjects: projects.filter(p => p.outputStatus === 'In Progress').length,
+            completedProjects: projects.filter(p => p.outputStatus === 'Completed').length,
+            totalBudget: projects.reduce((sum, p) => sum + (parseFloat(p.financialAsk) || 0), 0),
+            totalDisbursed: projects.reduce((sum, p) => sum + (parseFloat(p.fundDisbursed) || 0), 0),
+            categories: [...new Set(projects.map(p => p.category))],
+            statusDistribution: projects.reduce((acc, p) => {
+                acc[p.outputStatus] = (acc[p.outputStatus] || 0) + 1;
+                return acc;
+            }, {}),
+            yearDistribution: projects.reduce((acc, p) => {
+                acc[p.year] = (acc[p.year] || 0) + 1;
+                return acc;
+            }, {})
+        };
+        
+        res.json(summary);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch analytics' });
+    }
+});
+
+// Initialize database and start server
+async function startServer() {
+    await initDB();
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        console.log('INDIA AI Project Tracker Backend is ready!');
+    });
+}
+
+startServer().catch(console.error);

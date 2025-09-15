@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - INDIA AI Project Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <div class="theme-toggle">
+        <button id="theme-toggle-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+                <a href="index.html">
+        <img src="IndiaAi_logo.png" alt="India AI Logo" class="logo-image">
+        <span class="logo-text">INDIA AI</span>
+    </a>
+</div>
+            <nav>
+                <a href="dashboard.html" class="active"><i class="fas fa-plus"></i> Add Project</a>
+                <a href="status.html"><i class="fas fa-list"></i> Projects</a>
+                <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="timeline.html"><i class="fas fa-calendar-alt"></i> Timeline</a>
+                <a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a>
+            </nav>
+        </header>
+
+        <!-- Quick Stats Section -->
+        <section class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="total-projects">0</h3>
+                    <p>Total Projects</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="active-projects">0</h3>
+                    <p>Active Projects</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="total-budget">₹0</h3>
+                    <p>Total Budget</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="completed-projects">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Templates Section
+        <section class="project-templates">
+            <h2 class="section-title">
+                <span><i class="fas fa-templates"></i> Quick Start Templates</span>
+            </h2>
+            <div class="template-grid">
+                <div class="template-card" data-template="research">
+                    <i class="fas fa-microscope"></i>
+                    <h3>AI Research Project</h3>
+                    <p>Research & Development template with academic milestones</p>
+                </div>
+                <div class="template-card" data-template="application">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>AI Application</h3>
+                    <p>Application development with deployment phases</p>
+                </div>
+                <div class="template-card" data-template="infrastructure">
+                    <i class="fas fa-server"></i>
+                    <h3>Infrastructure Project</h3>
+                    <p>Hardware/software infrastructure setup template</p>
+                </div>
+                <div class="template-card" data-template="custom">
+                    <i class="fas fa-edit"></i>
+                    <h3>Custom Project</h3>
+                    <p>Start from scratch with empty template</p>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Add Project Section -->
+        <section class="add-project-section">
+            <h2 class="section-title">
+                <span><i class="fas fa-plus-circle"></i> Add New Project</span>
+            </h2>
+            
+            <form id="project-form">
+                <div class="form-tabs">
+                    <button type="button" class="tab-button active" data-tab="basic">
+                        <i class="fas fa-info-circle"></i> Basic Info
+                    </button>
+                    <button type="button" class="tab-button" data-tab="financial">
+                        <i class="fas fa-dollar-sign"></i> Financial
+                    </button>
+                    <button type="button" class="tab-button" data-tab="timeline">
+                        <i class="fas fa-calendar"></i> Timeline
+                    </button>
+                    <button type="button" class="tab-button" data-tab="advanced">
+                        <i class="fas fa-cog"></i> Advanced
+                    </button>
+                </div>
+
+                <!-- Basic Info Tab -->
+                <div class="tab-content active" id="basic-tab">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="projectName">Project Name *</label>
+                            <input type="text" id="projectName" placeholder="Enter project name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="Computer Vision">Computer Vision</option>
+                                <option value="Natural Language Processing">Natural Language Processing</option>
+                                <option value="Robotics">Robotics</option>
+                                <option value="Data Analytics">Data Analytics</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Research">Research</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year *</label>
+                            <input type="number" id="year" min="2024" max="2030" placeholder="e.g., 2025" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quarter">Quarter *</label>
+                            <select id="quarter" required>
+                                <option value="">Select Quarter</option>
+                                <option value="Q1">Q1 (Jan-Mar)</option>
+                                <option value="Q2">Q2 (Apr-Jun)</option>
+                                <option value="Q3">Q3 (Jul-Sep)</option>
+                                <option value="Q4">Q4 (Oct-Dec)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="technicalDetails">Technical Details *</label>
+                            <textarea id="technicalDetails" rows="3" placeholder="Describe the project objectives, scope, and technical approach" required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="milestones">Key Milestones *</label>
+                            <textarea id="milestones" rows="3" placeholder="List major milestones and deliverables" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority Level</label>
+                            <select id="priority">
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="outputStatus">Current Status *</label>
+                            <select id="outputStatus" required>
+                                <option value="Planning">Planning</option>
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Tab -->
+                <div class="tab-content" id="financial-tab">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="financialAsk">Total Budget Request (₹) *</label>
+                            <input type="number" id="financialAsk" placeholder="Total project budget" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fundDisbursed">Funds Disbursed (₹)</label>
+                            <input type="number" id="fundDisbursed" value="0" placeholder="Amount already disbursed">
+                        </div>
+                        <div class="form-group">
+                            <label for="budgetCategory">Budget Category</label>
+                            <select id="budgetCategory">
+                                <option value="Research & Development">Research & Development</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Personnel">Personnel</option>
+                                <option value="Equipment">Equipment</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Mixed">Mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fundingSource">Funding Source</label>
+                            <select id="fundingSource">
+                                <option value="Government">Government</option>
+                                <option value="Private">Private</option>
+                                <option value="International">International</option>
+                                <option value="Partnership">Partnership</option>
+                                <option value="Internal">Internal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Tab -->
+                <div class="tab-content" id="timeline-tab">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="deadlineDate">Deadline Date *</label>
+                            <input type="date" id="deadlineDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimatedDuration">Estimated Duration (months)</label>
+                            <input type="number" id="estimatedDuration" min="1" max="60" placeholder="Duration in months">
+                        </div>
+                        <div class="form-group">
+                            <label for="progressPercentage">Progress (%)</label>
+                            <input type="range" id="progressPercentage" min="0" max="100" value="0">
+                            <span id="progress-display">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Tab -->
+                <div class="tab-content" id="advanced-tab">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="projectManager">Project Manager</label>
+                            <input type="text" id="projectManager" placeholder="Name of project manager">
+                        </div>
+                        <div class="form-group">
+                            <label for="teamSize">Team Size</label>
+                            <input type="number" id="teamSize" min="1" placeholder="Number of team members">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="tags">Tags (comma-separated)</label>
+                            <input type="text" id="tags" placeholder="e.g., machine learning, computer vision, healthcare">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="risks">Key Risks & Mitigation</label>
+                            <textarea id="risks" rows="3" placeholder="Identify potential risks and mitigation strategies"></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="dependencies">Dependencies</label>
+                            <textarea id="dependencies" rows="2" placeholder="List project dependencies and requirements"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
