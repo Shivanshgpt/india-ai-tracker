@@ -1,0 +1,158 @@
+// Simple storage for your projects (will reset when function restarts)
+let projects = [
+    // Example project to start with
+    {
+        id: "example1",
+        projectName: "Sample AI Project",
+        category: "Machine Learning",
+        year: 2025,
+        quarter: "Q1",
+        outputStatus: "In Progress",
+        financialAsk: 500000,
+        fundDisbursed: 250000,
+        createdAt: "2025-01-01T00:00:00.000Z"
+    }
+];
+
+exports.handler = async (event, context) => {
+    // Allow requests from any website
+    const headers = {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS'
+    };
+
+    // Handle preflight requests
+    if (event.httpMethod === 'OPTIONS') {
+        return { statusCode: 200, headers };
+    }
+
+    try {
+        const method = event.httpMethod;
+        const path = event.path;
+        
+        console.log(`${method} request to ${path}`); // For debugging
+
+        // GET all projects or analytics
+        if (method === 'GET') {
+            if (path.includes('/analytics')) {
+                // Calculate analytics
+                const totalProjects = projects.length;
+                const activeProjects = projects.filter(p => p.outputStatus === 'In Progress').length;
+                const completedProjects = projects.filter(p => p.outputStatus === 'Completed').length;
+                const totalBudget = projects.reduce((sum, p) => sum + (Number(p.financialAsk) || 0), 0);
+                
+                const analytics = {
+                    totalProjects,
+                    activeProjects,
+                    completedProjects,
+                    totalBudget,
+                    statusDistribution: {
+                        'In Progress': activeProjects,
+                        'Completed': completedProjects,
+                        'Planning': projects.filter(p => p.outputStatus === 'Planning').length,
+                        'Not Started': projects.filter(p => p.outputStatus === 'Not Started').length
+                    }
+                };
+
+                return {
+                    statusCode: 200,
+                    headers,
+                    body: JSON.stringify(analytics)
+                };
+            }
+            
+            // Return all projects
+            return {
+                statusCode: 200,
+                headers,
+                body: JSON.stringify(projects)
+            };
+        }
+
+        // POST - Create new project
+        if (method === 'POST') {
+            const projectData = JSON.parse(event.body);
+            
+            const newProject = {
+                id: 'proj_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                ...projectData,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            projects.push(newProject);
+            
+            return {
+                statusCode: 201,
+                headers,
+                body: JSON.stringify(newProject)
+            };
+        }
+
+        // PUT - Update project
+        if (method === 'PUT') {
+            const projectData = JSON.parse(event.body);
+            const projectId = path.split('/').pop(); // Get ID from URL
+            
+            const projectIndex = projects.findIndex(p => p.id === projectId);
+            
+            if (projectIndex === -1) {
+                return {
+                    statusCode: 404,
+                    headers,
+                    body: JSON.stringify({ error: 'Project not found' })
+                };
+            }
+
+            projects[projectIndex] = {
+                ...projects[projectIndex],
+                ...projectData,
+                updatedAt: new Date().toISOString()
+            };
+
+            return {
+                statusCode: 200,
+                headers,
+                body: JSON.stringify(projects[projectIndex])
+            };
+        }
+
+        // DELETE - Remove project
+        if (method === 'DELETE') {
+            const projectId = path.split('/').pop(); // Get ID from URL
+            const initialLength = projects.length;
+            
+            projects = projects.filter(p => p.id !== projectId);
+            
+            if (projects.length === initialLength) {
+                return {
+                    statusCode: 404,
+                    headers,
+                    body: JSON.stringify({ error: 'Project not found' })
+                };
+            }
+
+            return {
+                statusCode: 200,
+                headers,
+                body: JSON.stringify({ message: 'Project deleted successfully' })
+            };
+        }
+
+        // Method not allowed
+        return {
+            statusCode: 405,
+            headers,
+            body: JSON.stringify({ error: 'Method not allowed' })
+        };
+
+    } catch (error) {
+        console.error('Function error:', error);
+        return {
+            statusCode: 500,
+            headers,
+            body: JSON.stringify({ error: 'Internal server error: ' + error.message })
+        };
+    }
+};
